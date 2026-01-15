@@ -23,98 +23,88 @@
     <main class="main-wrapper">
 
         <section class="search-section">
-            <label style="font-weight:bold;">Pesquisa de Disciplina:</label>
+            <label>Pesquisa de Disciplina:</label>
             <div class="search-input-group">
                 <select class="main-select">
                     <option>Design Hipermédia_CTeSP_TPSI</option>
                 </select>
-                <button class="btn-search">Pesquisar</button>
+                <button class="btn-search">Pesquisar...</button>
             </div>
         </section>
 
-        <section class="content-area">
+        <div class="tabs-visual-row">
+            <a href="lista.html" class="tab-box tab-inactive">Calendário</a>
+            <a href="lista.html" class="tab-box tab-active">Lista de Aulas / Sumários</a>
+        </div>
+
+        <div class="blue-container">
             
-            <div class="tabs-visual-row">
-                <div class="tab-box tab-inactive">Calendário</div>
-                <div class="tab-box tab-active">Lista de Aulas / Sumários</div>
+            <div class="filters-row">
+                <div class="filter-item">
+                    <label>Disciplina:</label> <select><option>Todas</option></select>
+                </div>
+                <div class="spacer"></div>
+                <div class="filter-item">
+                    <label>Estado:</label> <select><option>Todos</option></select>
+                </div>
+                <button class="btn-action">Filtrar</button>
             </div>
 
-            <div class="blue-container">
-                
-                <div class="filters-row">
-                    <div class="filter-item">
-                        <label>Disciplina:</label>
-                        <select><option>Design Hipermédia</option></select>
-                    </div>
-                    <div class="spacer"></div> <div class="filter-item">
-                        <label>Estado:</label> 
-                        <select><option>Todos</option></select>
-                    </div>
-                    <button class="btn-action">Filtrar</button>
+            <div class="data-grid">
+                <div class="grid-row header-row">
+                    <div class="cell w-30"><input type="checkbox"></div>
+                    <div class="cell w-30">#</div>
+                    <div class="cell w-50">Tipo</div>
+                    <div class="cell w-80">Data</div>
+                    <div class="cell w-100">Hora</div>
+                    <div class="cell w-80">Sala</div>
+                    <div class="cell w-100">Estado</div>
+                    <div class="cell w-flex">Sumário (Observações)</div>
                 </div>
 
-                <div class="data-grid">
-                    <div class="grid-row header-row">
-                        <div class="cell col-check"><input type="checkbox"></div>
-                        <div class="cell col-num">#</div>
-                        <div class="cell col-tipo">Tipo</div>
-                        <div class="cell col-data">Data</div>
-                        <div class="cell col-hora">Hora</div>
-                        <div class="cell col-sala">Sala</div>
-                        <div class="cell col-estado">Estado</div>
-                        <div class="cell col-sumario">Sumário (Observações)</div>
-                    </div>
-
-                    <div class="grid-row">
-                        <div class="cell col-check"><input type="checkbox"></div>
-                        <div class="cell col-num">1</div>
-                        <div class="cell col-tipo text-tp">TP</div> <div class="cell col-data">2026-01-08</div>
-                        <div class="cell col-hora">14:00 - 16:00</div>
-                        <div class="cell col-sala">S23</div>
-                        <div class="cell col-estado status-green">Lançado</div> <div class="cell col-sumario">Apresentação da unidade curricular.</div>
-                    </div>
-
-                    <div class="grid-row">
-                        <div class="cell col-check"><input type="checkbox"></div>
-                        <div class="cell col-num">2</div>
-                        <div class="cell col-tipo text-t">T</div> <div class="cell col-data">2026-01-10</div>
-                        <div class="cell col-hora">09:00 - 11:00</div>
-                        <div class="cell col-sala">Anf.2</div>
-                        <div class="cell col-estado status-pending">Pendente</div> <div class="cell col-sumario"></div>
-                    </div>
-
-                    <div class="grid-row">
-                        <div class="cell col-check"><input type="checkbox"></div>
-                        <div class="cell col-num">3</div>
-                        <div class="cell col-tipo text-tp">TP</div>
-                        <div class="cell col-data">2026-01-15</div>
-                        <div class="cell col-hora">14:00 - 16:00</div>
-                        <div class="cell col-sala">S23</div>
-                        <div class="cell col-estado status-red">Falta</div> <div class="cell col-sumario"></div>
-                    </div>
-
-                    <div class="grid-row">
-                        <div class="cell col-check"><input type="checkbox"></div>
-                        <div class="cell col-num">4</div>
-                        <div class="cell col-tipo text-tp">TP</div>
-                        <div class="cell col-data">2026-01-22</div>
-                        <div class="cell col-hora">14:00 - 16:00</div>
-                        <div class="cell col-sala">S23</div>
-                        <div class="cell col-estado status-green">Lançado</div>
-                        <div class="cell col-sumario">Introdução ao HTML5. Estrutura básica. Tags semânticas.</div>
-                    </div>
+                <div class="grid-row">
+                    <div class="cell w-30"><input type="checkbox"></div>
+                    <div class="cell w-30">1</div>
+                    <div class="cell w-50 text-tp">TP</div>
+                    <div class="cell w-80">2026-01-08</div>
+                    <div class="cell w-100">14:00-16:00</div>
+                    <div class="cell w-80">S23</div>
+                    <div class="cell w-100 status-green">Lançado</div>
+                    <div class="cell w-flex">Apresentação da unidade curricular.</div>
                 </div>
 
-                <div class="grid-footer">
-                    <div>Tabela: <strong>Disciplina</strong></div>
-                    <button class="btn-action">Imprimir Lista</button>
+                <div class="grid-row">
+                    <div class="cell w-30"><input type="checkbox"></div>
+                    <div class="cell w-30">2</div>
+                    <div class="cell w-50 text-t">T</div>
+                    <div class="cell w-80">2026-01-10</div>
+                    <div class="cell w-100">09:00-11:00</div>
+                    <div class="cell w-80">Anf.2</div>
+                    <div class="cell w-100 status-pending">Pendente</div>
+                    <div class="cell w-flex"></div>
                 </div>
 
+                <div class="grid-row">
+                    <div class="cell w-30"><input type="checkbox"></div>
+                    <div class="cell w-30">3</div>
+                    <div class="cell w-50 text-tp">TP</div>
+                    <div class="cell w-80">2026-01-15</div>
+                    <div class="cell w-100">14:00-16:00</div>
+                    <div class="cell w-80">S23</div>
+                    <div class="cell w-100 status-red">Falta</div>
+                    <div class="cell w-flex"></div>
+                </div>
             </div>
-        </section>
 
-        <div style="margin-top: 20px; text-align: center;">
-            <a href="frequencia.html" style="text-decoration: underline; color: #006699;">Ir para Preenchimento de Sumário (Página 2)</a>
+            <div class="footer-actions" style="justify-content: space-between; margin-top:10px;">
+                <div style="font-size:11px;">Tabela: <strong>Disciplina</strong></div>
+                <button class="btn-action">Imprimir Lista</button>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 10px;">
+            <a href="frequencia.html" style="color: #006699;">Ir para Preenchimento de Sumário</a>
         </div>
 
     </main>

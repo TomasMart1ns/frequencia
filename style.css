@@ -4,20 +4,21 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif; /* Fonte mais limpa */
-    font-size: 11px; /* Fonte compacta igual ao print */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11px;
     background-color: #ffffff;
     color: #333;
+    line-height: 1.4;
 }
 
 /* =========================================
-   HEADER GLOBAL (TOPO AZUL)
+   HEADER (TOPO AZUL)
    ========================================= */
 .top-header {
     background-color: #006699;
     color: white;
-    padding: 0 15px; /* Padding lateral */
-    height: 38px; /* Altura reduzida para ficar elegante */
+    padding: 0 15px;
+    height: 38px;
     display: flex;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -31,26 +32,14 @@ body {
 }
 
 .logo-area { display: flex; align-items: center; gap: 8px; }
-/* Simulação do Icon do Logo */
 .logo-icon-box { 
-    background: #f0f0f0; 
-    color: #006699; 
-    font-weight: bold; 
-    padding: 1px 5px; 
-    border-radius: 2px; 
-    font-size: 10px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    background: #f0f0f0; color: #006699; font-weight: bold; 
+    padding: 1px 5px; border-radius: 2px; font-size: 10px;
 }
-.logo-text { font-weight: bold; font-size: 13px; text-shadow: 1px 1px 1px rgba(0,0,0,0.2); }
-
-/* Imagem de utilizador mais pequena e bonita */
+.logo-text { font-weight: bold; font-size: 13px; }
 .user-profile img { 
-    width: 24px; 
-    height: 24px; 
-    border-radius: 50%; 
-    border: 1px solid rgba(255,255,255,0.8); 
-    object-fit: cover;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    width: 24px; height: 24px; border-radius: 50%; 
+    border: 1px solid rgba(255,255,255,0.8); object-fit: cover;
 }
 
 /* =========================================
@@ -64,7 +53,7 @@ body {
     gap: 10px;
 }
 
-/* Utilitários de Botões e Inputs */
+/* Inputs e Botões */
 select, input, textarea {
     padding: 3px;
     border: 1px solid #a0a0a0;
@@ -73,8 +62,7 @@ select, input, textarea {
     background-color: #fff;
 }
 
-/* Botões com gradiente suave estilo Windows/Enterprise */
-.btn-std, .btn-search, .btn-action {
+.btn-std, .btn-search, .btn-action, .btn-mini {
     background: linear-gradient(to bottom, #ffffff, #e6e6e6);
     border: 1px solid #aaa;
     padding: 3px 12px;
@@ -84,33 +72,32 @@ select, input, textarea {
     color: #333;
     transition: all 0.2s;
 }
-.btn-search:hover, .btn-action:hover { 
-    background: #dcdcdc; 
-    border-color: #888;
-}
+.btn-search:hover, .btn-action:hover { background: #dcdcdc; border-color: #888; }
+.btn-mini { padding: 1px 6px; font-size: 10px; height: 20px; }
 
 /* =========================================
-   ESPECÍFICO: LISTA DE AULAS (Replica a Imagem)
+   ELEMENTOS DE INTERFACE
    ========================================= */
 
-/* 1. Barra de Pesquisa Topo */
+/* 1. Barra de Topo (Pesquisa / Info Aula) */
 .search-section {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #eef6fb; /* Azul muito claro */
+    background: #eef6fb;
     border: 1px solid #a4c2d6;
     padding: 6px 10px;
     border-radius: 2px;
+    flex-wrap: wrap;
 }
 .search-input-group { flex-grow: 1; display: flex; gap: 5px; }
 .main-select { width: 100%; max-width: 500px; }
 
-/* 2. Abas Visuais (Calendário | Lista) */
+/* 2. Abas Visuais */
 .tabs-visual-row {
     display: flex;
     align-items: flex-end;
-    margin-bottom: -1px; /* Cola à caixa de baixo */
+    margin-bottom: -1px;
     z-index: 1;
 }
 .tab-box {
@@ -118,8 +105,11 @@ select, input, textarea {
     font-weight: bold;
     font-size: 11px;
     border: 1px solid #ccc;
-    cursor: default;
+    cursor: pointer;
     text-align: center;
+    text-decoration: none;
+    display: block;
+    color: inherit;
 }
 .tab-inactive {
     background: linear-gradient(to bottom, #f7f7f7, #e0e0e0);
@@ -134,14 +124,14 @@ select, input, textarea {
     color: #000;
     width: 60%;
     border: 1px solid #a4c2d6;
-    border-bottom: 1px solid #eef6fb; /* Remove linha de baixo para fundir */
-    border-top: 2px solid #006699; /* Destaque azul no topo */
+    border-bottom: 1px solid #eef6fb;
+    border-top: 2px solid #006699;
     border-radius: 3px 3px 0 0;
     position: relative;
     top: 1px;
 }
 
-/* 3. Container Azul (Filtros + Tabela) */
+/* 3. Container Principal Azul */
 .blue-container {
     background-color: #eef6fb;
     border: 1px solid #a4c2d6;
@@ -160,27 +150,24 @@ select, input, textarea {
 .filter-item label { font-weight: bold; color: #444; }
 .spacer { flex-grow: 1; }
 
-/* 4. A Grelha (Grid) */
+/* =========================================
+   TABELAS / GRELHAS
+   ========================================= */
 .data-grid {
     background-color: #fff;
     border: 1px solid #ccc;
 }
 
 .grid-row {
-    display: grid;
-    /* Colunas ajustadas à imagem: 
-       Check | # | Tipo | Data | Hora | Sala | Estado | Sumário */
-    grid-template-columns: 30px 30px 40px 90px 110px 60px 80px 1fr;
+    display: flex; /* Flexbox para melhor controlo geral */
     border-bottom: 1px solid #e0e0e0;
     align-items: center;
 }
 
 .header-row {
-    background-color: #FFE0C0; /* Laranja Pêssego Exato */
+    background-color: #FFE0C0;
     font-weight: bold;
     border-bottom: 2px solid #dcbfa6;
-    text-align: center;
-    padding: 5px 0;
     color: #333;
 }
 
@@ -189,69 +176,96 @@ select, input, textarea {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 11px;
+    border-right: 1px solid transparent; /* Ajuda no alinhamento */
 }
 
-/* Estilos de Texto dentro da Tabela */
-.col-check, .col-num, .col-tipo, .col-sala { text-align: center; }
-.col-sumario { white-space: normal; color: #555; }
+/* Tamanhos de Coluna (Utilitários) */
+.w-30 { width: 30px; justify-content: center; text-align: center; display: flex; }
+.w-50 { width: 50px; justify-content: center; text-align: center; display: flex; }
+.w-80 { width: 80px; }
+.w-100 { width: 100px; }
+.w-flex { flex: 1; } /* Ocupa o resto */
 
-/* Cores de Status idênticas à imagem */
-.text-tp { color: #0066CC; font-weight: bold; } /* Azul para TP */
-.text-t { color: #CC0000; font-weight: bold; } /* Vermelho para T */
-.status-green { color: green; }
+/* Estilos de Texto */
+.text-tp { color: #0066CC; font-weight: bold; }
+.text-t { color: #CC0000; font-weight: bold; }
+.status-green { color: green; font-weight: bold; }
 .status-red { color: red; font-weight: bold; }
-.status-pending { color: #d68910; }
+.status-pending { color: #d68910; font-weight: bold; }
 
 /* Zebra Striping */
 .grid-row:nth-child(even):not(.header-row) { background-color: #fcfcfc; }
-.grid-row:hover:not(.header-row) { background-color: #ffffe0; transition: background 0.1s; }
+.grid-row:hover:not(.header-row) { background-color: #ffffe0; }
 
-/* Footer */
-.grid-footer {
+/* =========================================
+   PÁGINA SUMÁRIO (DIVISÃO DUPLA)
+   ========================================= */
+.sumario-split {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.box-col {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+}
+.sub-header {
+    padding: 5px 8px;
+    font-weight: bold;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 8px;
-    font-size: 11px;
-    color: #444;
+    border-bottom: 1px solid #ccc;
+}
+.orange-header { background-color: #fdf5e6; }
+.blue-header { background-color: #dbeeff; color: #006699; }
+.gray-bg { background-color: #f0f0f0; }
+
+.scroll-list {
+    height: 120px;
+    overflow-y: auto;
+    background: #fff;
+}
+.list-item {
+    display: flex;
+    padding: 4px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.obs-area {
+    padding: 8px;
+    background: #eef6fb;
+    border-top: 1px solid #ccc;
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 15px;
 }
 
 /* =========================================
-   RESPONSIVIDADE (MOBILE)
+   RESPONSIVIDADE
    ========================================= */
 @media (max-width: 768px) {
-    /* Ajustes Gerais */
-    .tabs-visual-row { flex-direction: column; align-items: stretch; }
-    .tab-inactive, .tab-active { width: 100%; border-radius: 0; margin: 0; border-bottom: 1px solid #ccc; }
+    .tabs-visual-row { flex-direction: column; }
+    .tab-inactive, .tab-active { width: 100%; margin: 0; border-radius: 0; }
     
-    .filters-row { flex-direction: column; align-items: stretch; gap: 8px; }
-    .filter-item { justify-content: space-between; }
+    .sumario-split { flex-direction: column; }
+    .filters-row, .search-section { flex-direction: column; align-items: stretch; }
     .spacer { display: none; }
     
-    .search-section { flex-direction: column; align-items: stretch; }
-    .main-select { max-width: 100%; }
-
-    /* Transformar Tabela em Cartões */
+    /* Tabelas viram lista no mobile */
     .header-row { display: none; }
-    .grid-row {
-        display: flex; flex-direction: column; align-items: flex-start;
-        border: 1px solid #ddd; border-left: 4px solid #006699;
-        margin-bottom: 10px; padding: 10px;
-        background: #fff;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    .grid-row { 
+        flex-wrap: wrap; 
+        padding: 10px; 
+        border: 1px solid #ddd; margin-bottom: 10px; 
+        box-shadow: 0 2px 2px #eee;
     }
-    .cell {
-        width: 100%; padding: 4px 0; border-bottom: 1px dashed #eee; white-space: normal;
-    }
-    .col-check { align-self: flex-end; width: auto; position: absolute; top: 10px; right: 10px; }
-    .col-num { display: none; } /* Esconde o número no mobile */
-
-    /* Labels Mobile */
-    .col-tipo::before { content: "Tipo: "; font-weight: normal; color: #666; }
-    .col-data::before { content: "Data: "; font-weight: bold; color: #666; }
-    .col-hora::before { content: "Horário: "; font-weight: bold; color: #666; }
-    .col-sala::before { content: "Sala: "; font-weight: bold; color: #666; }
-    .col-estado::before { content: "Estado: "; font-weight: bold; color: #666; }
-    .col-sumario::before { content: "Sumário: "; font-weight: bold; display: block; margin-bottom: 2px; }
+    .cell { width: 100%; border: none; padding: 2px 0; }
+    .w-30, .w-50, .w-80, .w-100 { width: auto; display: inline-block; text-align: left; }
 }

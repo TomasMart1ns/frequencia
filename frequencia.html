@@ -22,144 +22,90 @@
 
     <main class="main-wrapper">
 
-        <section class="search-section" style="display: block;">
-            <div style="font-weight:bold; margin-bottom: 5px; color:#006699;">Dados da Aula em Curso</div>
-            
-            <div class="filters-row" style="margin-bottom: 0;">
-                <div class="filter-item">
-                    <label>Turma:</label> <input type="text" value="TP1" readonly style="width: 50px; background: #eee;">
-                </div>
-                <div class="filter-item">
-                    <label>Data:</label> <input type="date" value="2026-01-15">
-                </div>
-                <div class="filter-item">
-                    <label>Horário:</label> <input type="time" value="14:00">
-                </div>
-                <div class="filter-item">
-                    <label>Sala:</label> <input type="text" value="Sala 23" style="width: 60px;">
-                </div>
-                 <div class="spacer"></div>
-                 <div style="font-size: 11px; color: #666;">Docente: <strong>Beatriz Peres</strong></div>
-            </div>
+        <section class="search-section">
+            <div style="font-weight:bold; color:#006699; margin-right:10px;">Dados da Aula:</div>
+            <div class="filter-item"><label>Turma:</label> <input type="text" value="TP1" style="width:40px" readonly></div>
+            <div class="filter-item"><label>Data:</label> <input type="date" value="2026-01-15"></div>
+            <div class="filter-item"><label>Sala:</label> <input type="text" value="S23" style="width:40px"></div>
+            <div class="spacer"></div>
+            <div style="font-size:11px;">Docente: <strong>Beatriz Peres</strong></div>
         </section>
 
-        <section class="content-area">
+        <div class="tabs-visual-row">
+            <a href="lista.html" class="tab-box tab-inactive">Lista de Aulas</a>
+            <a href="frequencia.html" class="tab-box tab-active">Preenchimento de Sumário</a>
+        </div>
+
+        <div class="blue-container">
             
-            <div class="tabs-visual-row">
-                <div class="tab-box tab-inactive" onclick="location.href='lista.html'" style="cursor: pointer;">Lista de Aulas / Calendário</div>
-                <div class="tab-box tab-active">Preenchimento de Sumário</div>
+            <div class="sumario-split">
+                <div class="box-col">
+                    <div class="sub-header orange-header">
+                        <span>Programa</span> <button class="btn-mini">Pesquisar</button>
+                    </div>
+                    <div class="data-grid" style="border:none;">
+                        <div class="grid-row header-row" style="background:#FFE0C0;">
+                            <div class="cell w-30"></div><div class="cell w-flex">Nome</div>
+                        </div>
+                    </div>
+                    <div class="scroll-list">
+                        <div class="list-item"><div class="w-30"><input type="checkbox"></div><div class="w-flex">1. Princípios do design.</div></div>
+                        <div class="list-item"><div class="w-30"><input type="checkbox"></div><div class="w-flex">2. CSS Grid e Flexbox.</div></div>
+                        <div class="list-item"><div class="w-30"><input type="checkbox"></div><div class="w-flex">3. HTML Semântico.</div></div>
+                    </div>
+                    <div class="sub-header gray-bg" style="justify-content: flex-end;">
+                        <button class="btn-action">Inserir >></button>
+                    </div>
+                </div>
+
+                <div class="box-col">
+                    <div class="sub-header">
+                        <span>No Sumário</span> <button class="btn-mini"><< Retirar</button>
+                    </div>
+                    <div class="data-grid" style="border:none;">
+                        <div class="grid-row header-row" style="background:#FFE0C0;">
+                            <div class="cell w-30">#</div><div class="cell w-flex">Nome</div>
+                        </div>
+                    </div>
+                    <div class="scroll-list" style="height: 80px;">
+                        <div class="list-item"><div class="w-30">2</div><div class="w-flex">CSS Grid e Flexbox.</div></div>
+                    </div>
+                    <div class="obs-area">
+                        <div style="font-weight:bold; color:#006699; margin-bottom:5px;">Sumário Descritivo</div>
+                        <textarea rows="3" style="width:100%;">Aula prática sobre layouts modernos.</textarea>
+                    </div>
+                </div>
             </div>
 
-            <div class="blue-container">
+            <div class="sub-header blue-header" style="border: 1px solid #a4c2d6; border-bottom:none;">Registo de Assiduidade</div>
+            <div class="data-grid">
+                <div class="grid-row header-row">
+                    <div class="cell w-50">Foto</div>
+                    <div class="cell w-flex">Nome</div>
+                    <div class="cell w-100">Estado</div>
+                </div>
                 
-                <div class="sumario-container">
-                    
-                    <div class="box-programa">
-                        <div class="sub-header orange-header">
-                            <span>Programa da Disciplina</span>
-                            <button class="btn-mini">Pesquisar...</button>
-                        </div>
-                        <div class="data-grid" style="border:none; border-bottom: 1px solid #ccc;">
-                            <div class="grid-row header-row">
-                                <div class="cell col-check" style="width: 30px;"></div>
-                                <div class="cell col-nome" style="text-align: left;">Nome do Tópico</div>
-                            </div>
-                        </div>
-                        <div class="scroll-list">
-                            <div class="list-row">
-                                <span class="col-check"><input type="checkbox"></span>
-                                <span class="col-nome">1. Princípios do design hipermédia.</span>
-                            </div>
-                            <div class="list-row">
-                                <span class="col-check"><input type="checkbox"></span>
-                                <span class="col-nome">2. Linguagens de apresentação (CSS).</span>
-                            </div>
-                            <div class="list-row">
-                                <span class="col-check"><input type="checkbox"></span>
-                                <span class="col-nome">3. Marcação semântica (HTML5).</span>
-                            </div>
-                             <div class="list-row">
-                                <span class="col-check"><input type="checkbox"></span>
-                                <span class="col-nome">4. Estratégias de design responsivo.</span>
-                            </div>
-                        </div>
-                        <div class="action-bar-center">
-                            <button class="btn-action">Inserir Tópico >></button>
-                        </div>
-                    </div>
-
-                    <div class="box-sumario">
-                        <div class="sub-header">
-                            <span>Tópicos no Sumário</span> 
-                            <button class="btn-mini"><< Retirar</button>
-                        </div>
-                        <div class="data-grid" style="border:none; border-bottom: 1px solid #ccc;">
-                            <div class="grid-row header-row">
-                                <div class="cell col-check" style="width: 30px;">#</div>
-                                <div class="cell col-nome" style="text-align: left;">Nome</div>
-                            </div>
-                        </div>
-                        <div class="scroll-list" style="height: 80px;">
-                            <div class="list-row">
-                                <span class="col-check">4</span>
-                                <span class="col-nome">Estratégias de design responsivo.</span>
-                            </div>
-                        </div>
-
-                        <div class="obs-area">
-                            <div class="sub-header blue-header">Sumário Descritivo</div>
-                            <textarea rows="4" style="width: 100%; border: 1px solid #ccc;">Introdução ao Media Queries e Flexbox.</textarea>
-                        </div>
-                    </div>
+                <div class="grid-row">
+                    <div class="cell w-50"><img src="https://i.pravatar.cc/150?img=33" style="width:24px; border-radius:50%;"></div>
+                    <div class="cell w-flex">João Silva (2021501)</div>
+                    <div class="cell w-100 status-green">&#10004; Presente</div>
                 </div>
-
-                <div style="margin-top: 15px;">
-                    <div class="sub-header blue-header-full">Registo de Assiduidade</div>
-                    
-                    <div class="data-grid">
-                        <div class="grid-row header-row">
-                            <div class="cell" style="width: 50px; text-align: center;">Foto</div>
-                            <div class="cell" style="flex:1;">Nome do Aluno</div>
-                            <div class="cell" style="width: 100px; text-align: center;">Estado</div>
-                        </div>
-
-                        <div class="grid-row">
-                            <div class="cell" style="width: 50px; justify-content: center;">
-                                <img src="https://i.pravatar.cc/150?img=33" style="width: 24px; height: 24px; border-radius: 50%;">
-                            </div>
-                            <div class="cell" style="flex:1; font-weight: bold;">João Miguel Silva (2021501)</div>
-                            <div class="cell" style="width: 100px; justify-content: center;">
-                                <span class="status-green">&#10004; Presente</span>
-                            </div>
-                        </div>
-
-                        <div class="grid-row">
-                            <div class="cell" style="width: 50px; justify-content: center;">
-                                <img src="https://i.pravatar.cc/150?img=5" style="width: 24px; height: 24px; border-radius: 50%;">
-                            </div>
-                            <div class="cell" style="flex:1; font-weight: bold;">Ana Catarina Sousa (2021502)</div>
-                            <div class="cell" style="width: 100px; justify-content: center;">
-                                <span class="status-green">&#10004; Presente</span>
-                            </div>
-                        </div>
-                         <div class="grid-row">
-                            <div class="cell" style="width: 50px; justify-content: center;">
-                                <img src="https://i.pravatar.cc/150?img=12" style="width: 24px; height: 24px; border-radius: 50%;">
-                            </div>
-                            <div class="cell" style="flex:1; font-weight: bold;">Pedro Manuel Olim (2021503)</div>
-                            <div class="cell" style="width: 100px; justify-content: center;">
-                                <span class="status-red" style="color:red;">&#10006; Falta</span>
-                            </div>
-                        </div>
-                    </div>
+                 <div class="grid-row">
+                    <div class="cell w-50"><img src="https://i.pravatar.cc/150?img=5" style="width:24px; border-radius:50%;"></div>
+                    <div class="cell w-flex">Ana Sousa (2021502)</div>
+                    <div class="cell w-100 status-green">&#10004; Presente</div>
                 </div>
-
-                <div class="grid-footer" style="justify-content: center; margin-top: 15px;">
-                    <button class="btn-save">Gravar Sumário e Assiduidade</button>
-                </div>
-
             </div>
-        </section>
+
+            <div class="footer-actions">
+                <button class="btn-std" style="padding: 6px 20px; font-weight:bold;">Gravar Sumário</button>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 10px;">
+            <a href="lista.html" style="color: #006699;">Voltar para Lista de Aulas</a>
+        </div>
 
     </main>
 </body>
